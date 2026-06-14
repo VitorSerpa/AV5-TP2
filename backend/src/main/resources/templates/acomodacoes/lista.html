@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Acomodacoes')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+<nav th:replace="~{fragments/layout :: menu('acomodacoes')}"></nav>
+
+<main>
+    <h2 class="titulo">Acomodacoes</h2>
+    <p class="legenda">Catalogo construido pelas classes Diretoras (padrao de projeto Builder).</p>
+
+    <div class="painel">
+        <table>
+            <thead>
+            <tr>
+                <th>Tipo</th>
+                <th>Descricao</th>
+                <th>Cama solteiro</th>
+                <th>Cama casal</th>
+                <th>Suite</th>
+                <th>Climatizacao</th>
+                <th>Garagem</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="a : ${acomodacoes}">
+                <td th:text="${a.nome}">tipo</td>
+                <td th:text="${a.nome.descricao}">descricao</td>
+                <td th:text="${a.camaSolteiro}">0</td>
+                <td th:text="${a.camaCasal}">0</td>
+                <td th:text="${a.suite}">0</td>
+                <td th:text="${a.climatizacao} ? 'Sim' : 'Nao'">Sim</td>
+                <td th:text="${a.garagem}">0</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

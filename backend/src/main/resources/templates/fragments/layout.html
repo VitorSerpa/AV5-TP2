@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="'Atlantis · ' + ${titulo}">Atlantis</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}"/>
+</head>
+
+<body>
+
+<header class="topo" th:fragment="topo">
+    <div class="marca">
+        <span class="logo">🌊</span>
+        <div>
+            <h1>Sistema Atlantis</h1>
+            <p class="sub">Gestao de hospedagem · aplicacao web</p>
+        </div>
+    </div>
+</header>
+
+<nav class="menu" th:fragment="menu(ativo)">
+    <ul>
+        <li><a th:href="@{/}" th:classappend="${ativo == 'home'} ? 'ativo'">Painel</a></li>
+        <li><a th:href="@{/clientes}" th:classappend="${ativo == 'clientes'} ? 'ativo'">Clientes</a></li>
+        <li><a th:href="@{/acomodacoes}" th:classappend="${ativo == 'acomodacoes'} ? 'ativo'">Acomodacoes</a></li>
+        <li><a th:href="@{/hospedagens}" th:classappend="${ativo == 'hospedagens'} ? 'ativo'">Hospedagens</a></li>
+    </ul>
+</nav>
+
+<footer th:fragment="rodape">
+    Sistema Atlantis · ATVV (AV5) · Spring Boot + JPA + H2
+</footer>
+
+<div th:fragment="mensagens">
+    <div class="alerta sucesso" th:if="${mensagem}" th:text="${mensagem}"></div>
+    <div class="alerta falha" th:if="${erro}" th:text="${erro}"></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Hospedagens')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+<nav th:replace="~{fragments/layout :: menu('hospedagens')}"></nav>
+
+<main>
+    <div class="barra-topo">
+        <div>
+            <h2 class="titulo">Hospedagens</h2>
+            <p class="legenda">Controle de hospedagem: quais hospedes estao acomodados e onde.</p>
+        </div>
+        <a class="btn" th:href="@{/hospedagens/novo}">+ Registrar hospedagem</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <div class="painel">
+        <h3>Hospedes acomodados</h3>
+        <p class="vazio" th:if="${ativas.isEmpty()}">Nenhum hospede acomodado no momento.</p>
+        <table th:unless="${ativas.isEmpty()}">
+            <thead>
+            <tr><th>Hospede</th><th>Acomodacao</th><th>Entrada</th><th>Acoes</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="h : ${ativas}">
+                <td th:text="${h.cliente.nome}">nome</td>
+                <td th:text="${h.acomodacao.nome.descricao}">acomodacao</td>
+                <td th:text="${#temporals.format(h.dataEntrada, 'dd/MM/yyyy')}">data</td>
+                <td>
+                    <form method="post" th:action="@{/hospedagens/{id}/encerrar(id=${h.id})}"
+                          onsubmit="return confirm('Realizar check-out deste hospede?');">
+                        <button class="btn pequeno secundario" type="submit">Check-out</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="painel">
+        <h3>Historico</h3>
+        <p class="vazio" th:if="${historico.isEmpty()}">Sem registros.</p>
+        <table th:unless="${historico.isEmpty()}">
+            <thead>
+            <tr><th>Hospede</th><th>Acomodacao</th><th>Entrada</th><th>Saida</th><th>Situacao</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="h : ${historico}">
+                <td th:text="${h.cliente.nome}">nome</td>
+                <td th:text="${h.acomodacao.nome.descricao}">acomodacao</td>
+                <td th:text="${#temporals.format(h.dataEntrada, 'dd/MM/yyyy')}">data</td>
+                <td th:text="${h.dataSaida != null ? #temporals.format(h.dataSaida, 'dd/MM/yyyy') : '-'}">-</td>
+                <td>
+                    <span class="tag ativa" th:if="${h.ativa}">Acomodado</span>
+                    <span class="tag encerrada" th:unless="${h.ativa}">Encerrada</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

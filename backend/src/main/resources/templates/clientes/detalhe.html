@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cliente')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+<nav th:replace="~{fragments/layout :: menu('clientes')}"></nav>
+
+<main>
+    <div class="barra-topo">
+        <div>
+            <h2 class="titulo" th:text="${cliente.nome}">Nome</h2>
+            <p class="legenda">
+                <span th:if="${cliente.titular}">Dependente de
+                    <a th:href="@{/clientes/{id}(id=${cliente.titular.id})}" th:text="${cliente.titular.nome}">titular</a>
+                </span>
+                <span th:unless="${cliente.titular}">Cliente titular</span>
+            </p>
+        </div>
+        <a class="btn secundario" th:href="@{/clientes}">Voltar</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <!-- Dados -->
+    <div class="painel">
+        <h3>Dados</h3>
+        <table>
+            <tbody>
+            <tr><td>Nome social</td><td th:text="${cliente.nomeSocial ?: '-'}">-</td></tr>
+            <tr><td>Data de nascimento</td>
+                <td th:text="${cliente.dataNascimento != null ? #temporals.format(cliente.dataNascimento, 'dd/MM/yyyy') : '-'}">-</td></tr>
+            <tr><td>Cadastrado em</td>
+                <td th:text="${#temporals.format(cliente.dataCadastro, 'dd/MM/yyyy HH:mm')}">-</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Endereco -->
+    <div class="painel" th:if="${cliente.endereco}">
+        <h3>Endereco</h3>
+        <p th:text="${cliente.endereco.rua + ', ' + cliente.endereco.bairro}">rua</p>
+        <p th:text="${cliente.endereco.cidade + ' - ' + cliente.endereco.estado + ', ' + cliente.endereco.pais}">cidade</p>
+        <p th:text="'CEP: ' + ${cliente.endereco.codigoPostal}">cep</p>
+    </div>
+
+    <!-- Telefones -->
+    <div class="painel">
+        <h3>Telefones</h3>
+        <p class="vazio" th:if="${cliente.telefones.isEmpty()}">Nenhum telefone.</p>
+        <ul th:unless="${cliente.telefones.isEmpty()}">
+            <li th:each="tel : ${cliente.telefones}" th:text="'(' + ${tel.ddd} + ') ' + ${tel.numero}">tel</li>
+        </ul>
+        <form class="grade" method="post" th:action="@{/clientes/telefones}" th:object="${telefoneForm}">
+            <input type="hidden" th:field="*{clienteId}"/>
+            <div class="campo"><label>DDD</label><input type="text" th:field="*{ddd}"/></div>
+            <div class="campo"><label>Numero</label><input type="text" th:field="*{numero}"/></div>
+            <div class="acoes campo largo"><button class="btn pequeno" type="submit">Adicionar telefone</button></div>
+        </form>
+    </div>
+
+    <!-- Documentos -->
+    <div class="painel">
+        <h3>Documentos</h3>
+        <p class="vazio" th:if="${cliente.documentos.isEmpty()}">Nenhum documento.</p>
+        <table th:unless="${cliente.documentos.isEmpty()}">
+            <thead><tr><th>Tipo</th><th>Numero</th><th>Expedicao</th></tr></thead>
+            <tbody>
+            <tr th:each="doc : ${cliente.documentos}">
+                <td th:text="${doc.tipo}">tipo</td>
+                <td th:text="${doc.numero}">numero</td>
+                <td th:text="${doc.dataExpedicao != null ? #temporals.format(doc.dataExpedicao, 'dd/MM/yyyy') : '-'}">data</td>
+            </tr>
+            </tbody>
+        </table>
+        <form class="grade" method="post" th:action="@{/clientes/documentos}" th:object="${documentoForm}">
+            <input type="hidden" th:field="*{clienteId}"/>
+            <div class="campo">
+                <label>Tipo</label>
+                <select th:field="*{tipo}">
+                    <option th:each="t : ${tiposDocumento}" th:value="${t}" th:text="${t.descricao}">tipo</option>
+                </select>
+            </div>
+            <div class="campo"><label>Numero</label><input type="text" th:field="*{numero}"/></div>
+            <div class="campo"><label>Data de expedicao</label><input type="date" th:field="*{dataExpedicao}"/></div>
+            <div class="acoes campo largo"><button class="btn pequeno" type="submit">Adicionar documento</button></div>
+        </form>
+    </div>
+
+    <!-- Dependentes (somente titular) -->
+    <div class="painel" th:if="${cliente.titular == null}">
+        <div class="barra-topo">
+            <h3>Dependentes</h3>
+            <a class="btn pequeno" th:href="@{/clientes/{id}/dependentes/novo(id=${cliente.id})}">+ Novo dependente</a>
+        </div>
+        <p class="vazio" th:if="${cliente.dependentes.isEmpty()}">Nenhum dependente.</p>
+        <table th:unless="${cliente.dependentes.isEmpty()}">
+            <thead><tr><th>Nome</th><th>Nascimento</th></tr></thead>
+            <tbody>
+            <tr th:each="dep : ${cliente.dependentes}">
+                <td><a th:href="@{/clientes/{id}(id=${dep.id})}" th:text="${dep.nome}">nome</a></td>
+                <td th:text="${dep.dataNascimento != null ? #temporals.format(dep.dataNascimento, 'dd/MM/yyyy') : '-'}">-</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <form method="post" th:action="@{/clientes/{id}/remover(id=${cliente.id})}"
+          onsubmit="return confirm('Remover este cliente?');">
+        <button class="btn perigo pequeno" type="submit">Remover cliente</button>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

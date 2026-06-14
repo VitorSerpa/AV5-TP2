@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Novo titular')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+<nav th:replace="~{fragments/layout :: menu('clientes')}"></nav>
+
+<main>
+    <h2 class="titulo">Novo titular</h2>
+    <p class="legenda">Cadastre o cliente titular. Documentos e telefones extras podem ser adicionados depois.</p>
+
+    <div class="painel">
+        <form class="grade" method="post" th:action="@{/clientes}" th:object="${titularForm}">
+
+            <fieldset class="campo largo">
+                <legend>Dados pessoais</legend>
+                <div class="grade">
+                    <div class="campo">
+                        <label>Nome *</label>
+                        <input type="text" th:field="*{nome}"/>
+                        <span class="erro-campo" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></span>
+                    </div>
+                    <div class="campo">
+                        <label>Nome social</label>
+                        <input type="text" th:field="*{nomeSocial}"/>
+                    </div>
+                    <div class="campo">
+                        <label>Data de nascimento</label>
+                        <input type="date" th:field="*{dataNascimento}"/>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="campo largo">
+                <legend>Endereco</legend>
+                <div class="grade">
+                    <div class="campo largo">
+                        <label>Rua</label>
+                        <input type="text" th:field="*{rua}"/>
+                    </div>
+                    <div class="campo">
+                        <label>Bairro</label>
+                        <input type="text" th:field="*{bairro}"/>
+                    </div>
+                    <div class="campo">
+                        <label>Cidade</label>
+                        <input type="text" th:field="*{cidade}"/>
+                    </div>
+                    <div class="campo">
+                        <label>Estado</label>
+                        <input type="text" th:field="*{estado}"/>
+                    </div>
+                    <div class="campo">
+                        <label>Pais</label>
+                        <input type="text" th:field="*{pais}"/>
+                    </div>
+                    <div class="campo">
+                        <label>Codigo postal</label>
+                        <input type="text" th:field="*{codigoPostal}"/>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="campo largo">
+                <legend>Telefone (opcional)</legend>
+                <div class="grade">
+                    <div class="campo">
+                        <label>DDD</label>
+                        <input type="text" th:field="*{telefoneDdd}"/>
+                    </div>
+                    <div class="campo">
+                        <label>Numero</label>
+                        <input type="text" th:field="*{telefoneNumero}"/>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="acoes campo largo">
+                <button type="submit" class="btn">Cadastrar</button>
+                <a class="btn secundario" th:href="@{/clientes}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

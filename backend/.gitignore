@@ -1,0 +1,7 @@
+# Build
+target/
+
+# Banco de dados H2 (arquivos gerados em runtime)
+data/
+*.mv.db
+*.trace.db

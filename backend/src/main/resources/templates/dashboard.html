@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Painel')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+<nav th:replace="~{fragments/layout :: menu('home')}"></nav>
+
+<main>
+    <h2 class="titulo">Painel</h2>
+    <p class="legenda">Visao geral do sistema de hospedagem.</p>
+
+    <div class="cartoes">
+        <div class="cartao">
+            <div class="numero" th:text="${totalTitulares}">0</div>
+            <div class="rotulo">Titulares</div>
+        </div>
+        <div class="cartao">
+            <div class="numero" th:text="${totalClientes}">0</div>
+            <div class="rotulo">Clientes (total)</div>
+        </div>
+        <div class="cartao">
+            <div class="numero" th:text="${totalAcomodacoes}">0</div>
+            <div class="rotulo">Tipos de acomodacao</div>
+        </div>
+        <div class="cartao">
+            <div class="numero" th:text="${hospedagensAtivas.size()}">0</div>
+            <div class="rotulo">Hospedes acomodados</div>
+        </div>
+    </div>
+
+    <div class="painel">
+        <div class="barra-topo">
+            <h3>Hospedes atualmente acomodados</h3>
+            <a class="btn pequeno" th:href="@{/hospedagens/novo}">Registrar hospedagem</a>
+        </div>
+
+        <p class="vazio" th:if="${hospedagensAtivas.isEmpty()}">Nenhum hospede acomodado no momento.</p>
+
+        <table th:unless="${hospedagensAtivas.isEmpty()}">
+            <thead>
+            <tr>
+                <th>Hospede</th>
+                <th>Acomodacao</th>
+                <th>Entrada</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="h : ${hospedagensAtivas}">
+                <td th:text="${h.cliente.nome}">Nome</td>
+                <td th:text="${h.acomodacao.nome.descricao}">Acomodacao</td>
+                <td th:text="${#temporals.format(h.dataEntrada, 'dd/MM/yyyy')}">data</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

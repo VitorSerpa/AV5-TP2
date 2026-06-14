@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Registrar hospedagem')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+<nav th:replace="~{fragments/layout :: menu('hospedagens')}"></nav>
+
+<main>
+    <h2 class="titulo">Registrar hospedagem</h2>
+    <p class="legenda">Vincule um cliente a um tipo de acomodacao (check-in).</p>
+
+    <div class="painel">
+        <form class="grade" method="post" th:action="@{/hospedagens}" th:object="${hospedagemForm}">
+            <div class="campo">
+                <label>Cliente *</label>
+                <select th:field="*{clienteId}">
+                    <option value="" disabled selected>Selecione...</option>
+                    <option th:each="c : ${clientes}" th:value="${c.id}" th:text="${c.nome}">cliente</option>
+                </select>
+                <span class="erro-campo" th:if="${#fields.hasErrors('clienteId')}" th:errors="*{clienteId}"></span>
+            </div>
+            <div class="campo">
+                <label>Acomodacao *</label>
+                <select th:field="*{acomodacaoId}">
+                    <option value="" disabled selected>Selecione...</option>
+                    <option th:each="a : ${acomodacoes}" th:value="${a.id}" th:text="${a.nome.descricao}">acomodacao</option>
+                </select>
+                <span class="erro-campo" th:if="${#fields.hasErrors('acomodacaoId')}" th:errors="*{acomodacaoId}"></span>
+            </div>
+            <div class="campo">
+                <label>Data de entrada</label>
+                <input type="date" th:field="*{dataEntrada}"/>
+                <small style="color:#6b7785">Em branco usa a data de hoje.</small>
+            </div>
+            <div class="acoes campo largo">
+                <button type="submit" class="btn">Registrar</button>
+                <a class="btn secundario" th:href="@{/hospedagens}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

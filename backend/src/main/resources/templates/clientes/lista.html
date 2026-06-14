@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Clientes')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+<nav th:replace="~{fragments/layout :: menu('clientes')}"></nav>
+
+<main>
+    <div class="barra-topo">
+        <div>
+            <h2 class="titulo">Clientes</h2>
+            <p class="legenda">Titulares e seus dependentes.</p>
+        </div>
+        <a class="btn" th:href="@{/clientes/novo}">+ Novo titular</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <div class="painel">
+        <p class="vazio" th:if="${titulares.isEmpty()}">Nenhum titular cadastrado ainda.</p>
+
+        <table th:unless="${titulares.isEmpty()}">
+            <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Nome social</th>
+                <th>Nascimento</th>
+                <th>Dependentes</th>
+                <th>Acoes</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="t : ${titulares}">
+                <td><a th:href="@{/clientes/{id}(id=${t.id})}" th:text="${t.nome}">Nome</a></td>
+                <td th:text="${t.nomeSocial}">-</td>
+                <td th:text="${t.dataNascimento != null ? #temporals.format(t.dataNascimento, 'dd/MM/yyyy') : '-'}">-</td>
+                <td th:text="${t.dependentes.size()}">0</td>
+                <td><a class="btn pequeno secundario" th:href="@{/clientes/{id}(id=${t.id})}">Detalhes</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

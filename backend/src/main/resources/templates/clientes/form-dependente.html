@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Novo dependente')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+<nav th:replace="~{fragments/layout :: menu('clientes')}"></nav>
+
+<main>
+    <h2 class="titulo">Novo dependente</h2>
+    <p class="legenda">Vinculado ao titular <strong th:text="${titular.nome}">titular</strong>.</p>
+
+    <div class="painel">
+        <form class="grade" method="post" th:action="@{/clientes/dependentes}" th:object="${dependenteForm}">
+            <input type="hidden" th:field="*{titularId}"/>
+            <div class="campo">
+                <label>Nome *</label>
+                <input type="text" th:field="*{nome}"/>
+                <span class="erro-campo" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></span>
+            </div>
+            <div class="campo">
+                <label>Nome social</label>
+                <input type="text" th:field="*{nomeSocial}"/>
+            </div>
+            <div class="campo">
+                <label>Data de nascimento</label>
+                <input type="date" th:field="*{dataNascimento}"/>
+            </div>
+            <div class="acoes campo largo">
+                <button type="submit" class="btn">Cadastrar dependente</button>
+                <a class="btn secundario" th:href="@{/clientes/{id}(id=${titular.id})}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>
